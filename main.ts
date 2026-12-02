@@ -15,7 +15,11 @@ function gate(line: string, min: number, max: number): void {
 const foundPhoneNote =
   "If anyone finds this phone, my owner is the one crying at a black screen. I held 4,096 photos of his lunch. None of his family.";
 
-gate(foundPhoneNote, 1, 200);
+// The gate is 1-200 characters: the note must fit on one dying screen.
+const MIN_CHARS = 1;
+const MAX_CHARS = 200;
+
+gate(foundPhoneNote, MIN_CHARS, MAX_CHARS);
 
 const dir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(dir, { recursive: true });
